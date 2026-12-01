@@ -285,8 +285,8 @@ const ROUTES = [
   {id:'home',    label:'Начало',     n:''},
   {id:'chat',    label:'Запрос',     n:'1'},
   {id:'service', label:'Сервис',     n:'2'},
-  {id:'agent',   label:'Агент',      n:'3'},
-  {id:'content', label:'Контент',    n:'4'},
+  {id:'content', label:'Контент',    n:'3'},
+  {id:'agent',   label:'Агент',      n:'4'},
   {id:'onec',    label:'Агент 1С',   n:'5'},
   {id:'course',  label:'Курс',       n:''}
 ];
@@ -346,8 +346,8 @@ V.home = () => `
   <nav class="stairs" aria-label="Пять шагов">
     <a href="#chat"><span class="num">1</span><h3>Запрос в чате</h3><span class="muted">письмо, КП, договор, презентация</span></a>
     <a href="#service"><span class="num">2</span><h3>Свой сервис</h3><span class="muted">калькулятор с готовым КП</span></a>
-    <a href="#agent"><span class="num">3</span><h3>Агент в Telegram</h3><span class="muted">ассистент, который помогает в рутине</span></a>
-    <a href="#content"><span class="num">4</span><h3>Контент-завод</h3><span class="muted">бренд, монтаж, голос, автопостинг</span></a>
+    <a href="#content"><span class="num">3</span><h3>Контент-завод</h3><span class="muted">бренд, монтаж, голос, автопостинг</span></a>
+    <a href="#agent"><span class="num">4</span><h3>Агент в Telegram</h3><span class="muted">ассистент, который помогает в рутине</span></a>
     <a href="#onec" class="top"><span class="num">5</span><h3>Агент 1С</h3><span class="muted">счёт и УПД по заявке клиента</span></a>
   </nav>
   ${next('home')}
@@ -449,7 +449,7 @@ const NOAH = [
 V.agent = () => `
 <section class="view">
   <div class="head">
-    <p class="eyebrow">Шаг 3 · Агент в Telegram</p>
+    <p class="eyebrow">Шаг 4 · Агент в Telegram</p>
     <h2>Ассистент, который <span class="it">помогает в рутине</span></h2>
     <p class="lead">Свой агент в Telegram: принимает голосовые, превращает их в задачи и план, отвечает по вашим регламентам и прайсам и показывает, откуда взял ответ. Чат каждый раз начинает с нуля — агент помнит ваши правила.</p>
   </div>
@@ -588,7 +588,7 @@ metrics: () => `
 V.content = (sub) => `
 <section class="view">
   <div class="head">
-    <p class="eyebrow">Шаг 4 · Контент-завод</p>
+    <p class="eyebrow">Шаг 3 · Контент-завод</p>
     <h2>Соцсети <span class="it">вашим голосом</span> — без студии и монтажёра</h2>
     <p class="lead">Бухгалтеру нужны клиенты, а на контент нет времени. ИИ берёт всю цепочку: стиль, тексты, монтаж, озвучку и публикацию по расписанию.</p>
   </div>
