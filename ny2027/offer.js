@@ -5,7 +5,7 @@ window.offer = {
   until: '2027-01-06T00:00:00+03:00',
   bot: 'https://t.me/TatevProfbuh_bot',
   products: {
-    solo: {name:'Самостоятельный', rub:14900, months:6, modules:[1,2,3,4], bonuses:[1,2], checkout:''},
-    max: {name:'Максимум', rub:24900, months:6, modules:[1,2,3,4,5], bonuses:[1,2,3], checkout:''}
+    solo: {name:'AI-Практик', rub:14900, months:6, modules:[1,2,3,4], bonuses:[1,2], checkout:''},
+    max: {name:'AI-Практик + 1С', rub:24900, months:6, modules:[1,2,3,4,5], bonuses:[1,2,3], checkout:''}
   }
 };
