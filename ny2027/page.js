@@ -78,12 +78,12 @@ function showPlan(){
  btn.hidden=state==='ended';
  btn.removeAttribute('href');
  if(state==='ended'){one('#checkoutNote').textContent='Новогодняя распродажа завершилась 5 января в 23:59 мск. Предложение больше не действует.';return}
- const direct=state==='active'&&/^https:\/\/t\.me\/TatevProfbuh_bot\?start=[a-zA-Z0-9_-]{1,64}$/i.test(plan.checkout);
- btn.href=direct?plan.checkout:deal.bot;
- btn.textContent=direct?'Перейти к тарифу в Telegram ↗':'Открыть Telegram-бота ↗';
- let lead=state==='early'?'Продажи начнутся 25 декабря в 00:00 мск. ':'';
- one('#checkoutNote').textContent=lead+(direct?'Перед оплатой сверьте сумму, содержание и срок доступа в боте.':'Откроется главное меню бота без выбора тарифа. '+
- (state==='early'?'Дождитесь старта и выберите ':'Найдите ')+ '«'+plan.name+'» за '+money(plan.rub)+'. Если предложения нет, не оплачивайте другой тариф.');
+ const valid=/^https:\/\/auth\.robokassa\.ru\/merchant\/Invoice\/[A-Za-z0-9_-]+$/.test(plan.checkout);
+ btn.hidden=state!=='active'||!valid;
+ if(!btn.hidden) btn.href=plan.checkout;
+ btn.textContent='Оплатить '+money(plan.rub)+' через Робокассу ↗';
+ one('#checkoutNote').textContent=state==='early'?'Продажи начнутся 25 декабря в 00:00 мск.':valid?'Перед оплатой проверьте сумму. Сохраните чек.':'Оплата временно недоступна.';
+
 }
 function refresh(){
  const done=phase()==='ended';
@@ -100,7 +100,7 @@ all('[data-rub]').forEach(el=>el.textContent=money(deal.products[el.dataset.rub]
 all('.choose').forEach(btn=>btn.onclick=()=>{
  chosen=btn.closest('article').dataset.plan;showPlan();dlg.showModal()
 });
-one('#toBot').onclick=e=>{if(phase()==='ended'){e.preventDefault();refresh()}};
+one('#toBot').onclick=e=>{if(phase()!=='active'){e.preventDefault();refresh()}};
 one('.close').onclick=one('.back').onclick=()=>dlg.close();
 dlg.onclick=e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}};
 refresh();setInterval(refresh,15000);document.addEventListener('visibilitychange',refresh);
